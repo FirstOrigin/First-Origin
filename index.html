@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First Origin — Every Bean Has a Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F6EEE2;
+    --cream-2:#EFE4D3;
+    --ink:#1A1613;
+    --ink-soft:#5B5147;
+    --brew:#6E4425;
+    --brew-light:#8C623E;
+    --line:#DCD0BC;
+    --peach:#D55823;
+    --lychee:#C9707D;
+    --passion:#CF9B04;
+    --original:#1A1613;
+    --max:1180px;
+    --radius:3px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Poppins',sans-serif;
+    font-weight:300;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--brew);color:var(--cream);}
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--brew);
+    display:flex;align-items:center;gap:10px;
+    font-weight:500;
+  }
+  .eyebrow::before{content:'';width:14px;height:1px;background:var(--brew);display:inline-block;}
+  h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500;letter-spacing:-0.005em;line-height:1.08;}
+  :focus-visible{outline:2px solid var(--brew);outline-offset:3px;}
+
+  /* NAV */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(246,238,226,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:78px;
+  }
+  .logo{
+    display:flex;align-items:center;gap:11px;
+  }
+  .logo img{height:30px;width:auto;}
+  .logo span{
+    font-family:'Playfair Display',serif;font-size:18px;letter-spacing:0.04em;font-weight:500;
+  }
+  .nav-links{display:flex;gap:34px;font-size:13.5px;font-weight:400;}
+  .nav-links a{position:relative;padding:4px 0;transition:color .2s;}
+  .nav-links a::after{
+    content:'';position:absolute;left:0;bottom:0;width:0;height:1px;
+    background:var(--ink);transition:width .25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.05em;
+    background:var(--ink);color:var(--cream);
+    padding:10px 20px;border-radius:var(--radius);
+    transition:background .2s,transform .2s;
+  }
+  .nav-cta:hover{background:var(--brew);transform:translateY(-1px);}
+
+  /* HERO */
+  .hero{padding:150px 0 100px;}
+  .hero-grid{
+    display:grid;grid-template-columns:1fr 0.85fr;gap:72px;align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(34px,4.6vw,56px);
+    margin:20px 0 24px;
+    max-width:13ch;
+  }
+  .hero h1 em{color:var(--brew);font-style:italic;font-weight:500;}
+  .hero p.lede{
+    font-size:16px;line-height:1.75;color:var(--ink-soft);font-weight:300;
+    max-width:44ch;margin-bottom:32px;
+  }
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px;}
+  .btn{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.05em;
+    padding:14px 26px;display:inline-flex;align-items:center;gap:10px;
+    border-radius:var(--radius);
+    transition:transform .2s ease,background .2s,color .2s,border-color .2s;
+  }
+  .btn-primary{background:var(--ink);color:var(--cream);}
+  .btn-primary:hover{background:var(--brew);transform:translateY(-2px);}
+  .btn-ghost{border:1px solid var(--ink);}
+  .btn-ghost:hover{background:var(--cream-2);transform:translateY(-2px);}
+
+  .spec-strip{
+    display:flex;gap:0;flex-wrap:wrap;
+    border-top:1px solid var(--line);padding-top:20px;
+  }
+  .spec-item{
+    flex:1;min-width:110px;padding-right:20px;
+  }
+  .spec-item span{
+    display:block;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.1em;
+    color:var(--ink-soft);text-transform:uppercase;margin-bottom:6px;
+  }
+  .spec-item b{font-size:14.5px;font-weight:500;font-family:'Playfair Display',serif;}
+
+  .hero-photo{
+    position:relative;
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:0 30px 60px -30px rgba(26,22,19,0.35);
+  }
+  .hero-photo img{width:100%;height:auto;}
+
+  /* SECTION SHARED */
+  section{padding:100px 0;}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:52px;flex-wrap:wrap;gap:16px;
+    border-bottom:1px solid var(--line);padding-bottom:26px;
+  }
+  .section-head h2{font-size:clamp(26px,3.2vw,40px);}
+  .section-note{font-size:13.5px;color:var(--ink-soft);max-width:32ch;text-align:right;font-weight:300;}
+
+  /* MENU */
+  #menu{background:var(--cream-2);}
+  .menu-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:28px;
+  }
+  .menu-item{
+    background:var(--cream);border-radius:var(--radius);overflow:hidden;
+    display:flex;flex-direction:column;
+    box-shadow:0 1px 0 var(--line);
+    transition:transform .3s ease,box-shadow .3s ease;
+  }
+  .menu-item:hover{transform:translateY(-4px);box-shadow:0 20px 34px -22px rgba(26,22,19,0.28);}
+  .menu-photo{aspect-ratio:1/1;overflow:hidden;}
+  .menu-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .menu-item:hover .menu-photo img{transform:scale(1.04);}
+  .menu-body{padding:22px 20px 24px;display:flex;flex-direction:column;gap:12px;flex:1;}
+  .menu-item-top{display:flex;justify-content:space-between;align-items:center;}
+  .menu-item h3{font-size:19px;}
+  .flavor-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+  .menu-item-foot{
+    display:flex;justify-content:space-between;align-items:center;margin-top:auto;
+    font-family:'IBM Plex Mono',monospace;font-size:13.5px;
+  }
+  .order-link{
+    font-size:11px;letter-spacing:.04em;color:var(--ink-soft);
+    display:inline-flex;align-items:center;gap:5px;
+    transition:color .2s;
+  }
+  .order-link:hover{color:var(--brew);}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:64px;}
+  .about-grid h2{font-size:clamp(26px,3.4vw,40px);margin-bottom:22px;max-width:13ch;}
+  .about-grid > div:first-child p{color:var(--ink-soft);line-height:1.75;font-size:15px;font-weight:300;margin-bottom:16px;max-width:44ch;}
+
+  .steep-line{
+    margin-top:32px;position:relative;padding-top:6px;
+  }
+  .steep-track{height:2px;background:var(--line);position:relative;border-radius:2px;}
+  .steep-fill{height:2px;width:0%;background:var(--brew);border-radius:2px;transition:width 1.8s cubic-bezier(.16,.9,.35,1);}
+  .steep-points{display:flex;justify-content:space-between;margin-top:10px;}
+  .steep-points div{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink-soft);}
+  .steep-points div b{display:block;font-family:'Playfair Display',serif;font-size:15px;color:var(--ink);font-weight:500;margin-top:3px;}
+
+  .process-list{display:flex;flex-direction:column;}
+  .process-row{
+    display:grid;grid-template-columns:44px 1fr;gap:20px;
+    padding:19px 0;border-top:1px solid var(--line);
+    align-items:baseline;
+  }
+  .process-row:last-child{border-bottom:1px solid var(--line);}
+  .process-num{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--brew);}
+  .process-row h4{font-family:'Playfair Display',serif;font-weight:500;font-size:18px;margin-bottom:4px;}
+  .process-row p{color:var(--ink-soft);font-size:13.5px;max-width:46ch;font-weight:300;}
+
+  /* CONTACT */
+  #contact{background:var(--ink);color:var(--cream);}
+  #contact .eyebrow{color:var(--passion);}
+  #contact .eyebrow::before{background:var(--passion);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+  .contact-grid h2{color:var(--cream);font-size:clamp(26px,3.4vw,40px);max-width:12ch;margin-bottom:18px;}
+  .contact-grid > div:first-child > p{color:#C7BCAA;font-size:15px;line-height:1.75;max-width:40ch;font-weight:300;}
+
+  .contact-cards{display:flex;flex-direction:column;gap:14px;}
+  .contact-card{
+    border:1px solid #3A322A;border-radius:var(--radius);
+    padding:24px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;
+    transition:border-color .2s,background .2s;
+  }
+  .contact-card:hover{border-color:var(--passion);background:rgba(207,155,4,0.06);}
+  .contact-card .cc-label{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:#9C9384;
+    text-transform:uppercase;margin-bottom:6px;display:block;
+  }
+  .contact-card .cc-value{font-family:'Playfair Display',serif;font-size:20px;}
+  .contact-card .cc-arrow{font-family:'IBM Plex Mono',monospace;font-size:18px;color:var(--passion);}
+
+  footer{
+    background:var(--ink);color:#9C9384;padding:28px 0;
+    border-top:1px solid #3A322A;
+  }
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;font-size:12px;flex-wrap:wrap;gap:12px;}
+  footer .flogo{display:flex;align-items:center;gap:9px;}
+  footer .flogo img{height:22px;}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media(max-width:900px){
+    .nav-links{display:none;}
+    .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;}
+    .hero-grid{gap:40px;}
+    .menu-grid{grid-template-columns:1fr 1fr;}
+    .section-note{text-align:left;}
+    .hero{padding-top:120px;}
+    .hero-photo{max-width:420px;}
+  }
+  @media(max-width:560px){
+    .menu-grid{grid-template-columns:1fr;}
+    .spec-strip{gap:16px 0;}
+    .spec-item{min-width:45%;}
+  }
+  @media(prefers-reduced-motion: reduce){
+    *{transition:none !important;animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo"><img src="images/icon-mark.png" alt="First Origin"><span>First Origin</span></div>
+    <div class="nav-links">
+      <a href="#home">Beranda</a>
+      <a href="#menu">Menu</a>
+      <a href="#about">Tentang</a>
+      <a href="#contact">Kontak</a>
+    </div>
+    <a href="https://wa.me/628970079867" target="_blank" class="nav-cta">PESAN →</a>
+  </nav>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Specialty Cold Brew</div>
+        <h1>Setiap tegukan, <em>punya cerita.</em></h1>
+        <p class="lede">First Origin meracik cold brew dari biji specialty grade, disangrai medium to dark, lalu diseduh dingin tanpa terburu-buru agar karakter aslinya tetap terasa penuh dan konsisten.</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary">Lihat Menu</a>
+          <a href="#about" class="btn btn-ghost">Cerita Kami</a>
+        </div>
+      </div>
+      <div class="hero-photo reveal">
+        <img src="images/product-original.jpg" alt="First Origin Cold Brew Original">
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Menu kami</h2>
+        <div class="section-note">Empat pilihan rasa, diracik dari Specialty cold brew yang diseduh dingin.</div>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-item reveal">
+          <div class="menu-photo"><img src="images/product-original.jpg" alt="Original"></div>
+          <div class="menu-body">
+            <div class="menu-item-top"><h3>Original</h3><span class="flavor-dot" style="background:var(--original)"></span></div>
+            <p style="font-size:13px;color:var(--ink-soft);font-weight:300;">Murni dan smooth, rasa asli cold brew.</p>
+            <div class="menu-item-foot">
+              <span>Rp 35.000</span>
+              <a class="order-link" href="https://wa.me/628970079867?text=Halo%20First%20Origin%2C%20saya%20mau%20pesan%20Original" target="_blank">Pesan →</a>
+            </div>
+          </div>
+        </div>
+        <div class="menu-item reveal">
+          <div class="menu-photo"><img src="images/product-peach.jpg" alt="Peach"></div>
+          <div class="menu-body">
+            <div class="menu-item-top"><h3>Peach</h3><span class="flavor-dot" style="background:var(--peach)"></span></div>
+            <p style="font-size:13px;color:var(--ink-soft);font-weight:300;">Manis peach, twist segar untuk cold brew.</p>
+            <div class="menu-item-foot">
+              <span>Rp 45.000</span>
+              <a class="order-link" href="https://wa.me/628970079867?text=Halo%20First%20Origin%2C%20saya%20mau%20pesan%20Peach" target="_blank">Pesan →</a>
+            </div>
+          </div>
+        </div>
+        <div class="menu-item reveal">
+          <div class="menu-photo"><img src="images/product-lychee.jpg" alt="Lychee"></div>
+          <div class="menu-body">
+            <div class="menu-item-top"><h3>Lychee</h3><span class="flavor-dot" style="background:var(--lychee)"></span></div>
+            <p style="font-size:13px;color:var(--ink-soft);font-weight:300;">Aroma lembut, finish ringan dan segar.</p>
+            <div class="menu-item-foot">
+              <span>Rp 45.000</span>
+              <a class="order-link" href="https://wa.me/628970079867?text=Halo%20First%20Origin%2C%20saya%20mau%20pesan%20Lychee" target="_blank">Pesan →</a>
+            </div>
+          </div>
+        </div>
+        <div class="menu-item reveal">
+          <div class="menu-photo"><img src="images/product-passionfruit.jpg" alt="Passion Fruit"></div>
+          <div class="menu-body">
+            <div class="menu-item-top"><h3>Passion Fruit</h3><span class="flavor-dot" style="background:var(--passion)"></span></div>
+            <p style="font-size:13px;color:var(--ink-soft);font-weight:300;">Tropis dan vibrant, nada segar yang cerah.</p>
+            <div class="menu-item-foot">
+              <span>Rp 45.000</span>
+              <a class="order-link" href="https://wa.me/628970079867?text=Halo%20First%20Origin%2C%20saya%20mau%20pesan%20Passion%20Fruit" target="_blank">Pesan →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <div class="eyebrow">Tentang Kami</div>
+        <h2>Specialty Grade. Diseduh dengan perhatian.</h2>
+        <p>First Origin dibangun di atas satu prinsip sederhana: setiap biji punya cerita, dan cerita itu paling terasa kalau diseduh dengan cara yang tepat. Kami memilih biji specialty grade, disangrai medium to dark untuk body yang tebal namun tetap smooth.</p>
+        <p>Setiap batch direndam dingin proses lambat yang membiarkan rasa keluar sepenuhnya tanpa rasa pahit berlebih dari seduhan panas.</p>
+      </div>
+      <div class="reveal">
+        <div class="process-list">
+          <div class="process-row">
+            <div class="process-num">01</div>
+            <div><h4>Seleksi biji specialty grade</h4><p>Biji dipilih ketat berdasarkan kualitas cup score, bukan sekadar asal.</p></div>
+          </div>
+          <div class="process-row">
+            <div class="process-num">02</div>
+            <div><h4>Sangrai medium to dark</h4><p>Profil roasting yang menonjolkan body tebal dengan rasa manis alami.</p></div>
+          </div>
+          <div class="process-row">
+            <div class="process-num">03</div>
+            <div><h4>Giling kasar khusus cold brew</h4><p>Ukuran gilingan disesuaikan agar ekstraksi dingin berjalan merata.</p></div>
+          </div>
+          <div class="process-row">
+            <div class="process-num">04</div>
+            <div><h4>Rendam dingin, perlahan</h4><p>Direndam di suhu rendah tanpa panas sama sekali, hanya air dan waktu.</p></div>
+          </div>
+          <div class="process-row">
+            <div class="process-num">05</div>
+            <div><h4>Saring & kemas dingin</h4><p>Disaring dua lapis, langsung dikemas dalam kondisi dingin.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <div class="eyebrow">Kontak</div>
+        <h2>Hubungi kami untuk pemesanan</h2>
+        <p>Untuk informasi produk, pilihan rasa, maupun pemesanan dalam jumlah besar untuk acara, silakan hubungi kami melalui WhatsApp atau Instagram.</p>
+      </div>
+      <div class="reveal contact-cards">
+        <a href="https://wa.me/628970079867" target="_blank" class="contact-card">
+          <div><span class="cc-label">WhatsApp</span><span class="cc-value">+62 897-0079-867</span></div>
+          <span class="cc-arrow">→</span>
+        </a>
+        <a href="https://instagram.com/firstorigin.id" target="_blank" class="contact-card">
+          <div><span class="cc-label">Instagram</span><span class="cc-value">@firstorigin.id</span></div>
+          <span class="cc-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="flogo"><img src="images/icon-mark-cream.png" alt="First Origin"><span>First Origin — Every Bean Has a Story</span></div>
+    <span>© 2026 First Origin</span>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+  },{threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+
+</script>
+
+</body>
+</html>
